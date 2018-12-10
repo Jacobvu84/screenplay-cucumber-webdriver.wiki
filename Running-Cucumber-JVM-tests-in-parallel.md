@@ -63,7 +63,8 @@
                 <parallelScheme>FEATURE</parallelScheme>
                 <!-- Specify a custom template for the generated sources 
                                (this is a path relative to the project base directory) -->
-                <customVmTemplate>src/test/resources/cucumber-symch-junit-runner.vm</customVmTemplate>
+                <customVmTemplate>src/test/resources/cucumber-symch-junit-runner.vm
+                </customVmTemplate>
                 <packageName>com.asksqa.blogspot</packageName>
             </configuration>
         </execution>
