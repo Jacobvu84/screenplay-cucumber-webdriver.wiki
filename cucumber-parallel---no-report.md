@@ -12,6 +12,9 @@
                             </includes>
                             <parallel>classes</parallel>
                             <threadCount>2</threadCount>
+                            <forkCount>3</forkCount>
+                            <reuseForks>true</reuseForks>
+                            <argLine>-Xmx1024m -XX:MaxPermSize=256m</argLine>
                         </configuration>
                         <executions>
                             <execution>
