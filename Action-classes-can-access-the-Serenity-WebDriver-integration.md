@@ -1,0 +1,30 @@
+You can also write your own `Action` classes. If the actor has the `BrowseTheWeb` ability, the` Action` class can integrate with the Serenity WebDriver support in several ways.
+
+One approach is to use the `BrowseTheWeb` class to access the WebDriver instance associated with an actor. To do this, you use the BrowseTheWeb.as(theActor) method, as shown here:
+
+```
+/**
+ * An example of a custom WebDriver Action.
+ */
+public class JSClick implements Task {
+
+    private final Target target;
+
+    public JSClick(Target target) {
+        this.target = target;
+    }
+
+    @Override
+    @Step("{0} clicks on #target")
+    public <T extends Actor> void performAs(T theActor) {
+        // WebElement targetElement= BrowseTheWeb.as(theActor).findBy(pathTo(target));
+        WebElement targetElement = target.resolveFor(theActor);
+        BrowseTheWeb.as(theActor).evaluateJavascript("arguments[0].click()", targetElement);
+    }
+
+    public static Task on(Target target) {
+        return instrumented(JSClick.class, target);
+    }
+
+}
+```
