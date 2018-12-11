@@ -19,7 +19,8 @@ public class JSClick implements Task {
     public <T extends Actor> void performAs(T theActor) {
         // WebElement targetElement= BrowseTheWeb.as(theActor).findBy(pathTo(target));
         WebElement targetElement = target.resolveFor(theActor);
-        BrowseTheWeb.as(theActor).evaluateJavascript("arguments[0].click()", targetElement);
+        BrowseTheWeb.as(theActor)
+                    .evaluateJavascript("arguments[0].click()", targetElement);
     }
 
     public static Task on(Target target) {
@@ -27,4 +28,35 @@ public class JSClick implements Task {
     }
 
 }
+```
+
+```
+/**
+ * Custom Action using a low-level WebDriver API
+ */
+
+public class DoubleClick implements Task {
+
+    public static DoubleClick on(Target target) {
+        return instrumented(DoubleClick.class, target);
+    }
+
+    private final Target target;
+
+    public DoubleClick(Target target) {
+        this.target = target;
+    }
+
+    @Step("{0} double-clicks on #target")
+    public <T extends Actor> void performAs(T actor) {
+        WebElement element = target.resolveFor(actor);
+
+        as(actor).doubleClick(element).perform();
+    }
+
+    private Actions as(Actor actor) {
+        return new Actions(BrowseTheWeb.as(actor).getDriver());
+    }
+}
+
 ```
